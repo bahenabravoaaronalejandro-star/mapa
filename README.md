@@ -35,7 +35,7 @@ Desarrollar un mapa web interactivo de México con Leaflet y datos abiertos en G
 
 1. Clona el repositorio:
    ```bash
-    https://github.com/<tu-usuario>/<tu-repositorio>.git](https://bahenabravoaaronalejandro-star.github.io/mapa/
+    https://bahenabravoaaronalejandro-star.github.io/mapa/
    ```
 
 
