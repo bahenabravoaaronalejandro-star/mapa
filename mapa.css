@@ -1,0 +1,162 @@
+:root {
+  --fondo: #0f172a;
+  --panel: #1e293b;
+  --borde: #334155;
+  --texto: #e2e8f0;
+  --suave: #94a3b8;
+  --acento: #f59e0b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app { display: flex; height: 100vh; }
+
+.sidebar {
+  width: 350px;
+  min-width: 350px;
+  background: var(--fondo);
+  border-right: 1px solid var(--borde);
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#lienzo { flex: 1; background: #cbd5e1; }
+
+.marca { display: flex; align-items: center; gap: 12px; }
+.marca-icono { font-size: 2rem; color: var(--acento); }
+.marca h1 { font-size: 1.3rem; letter-spacing: 0.5px; }
+.marca p { font-size: 0.8rem; color: var(--suave); }
+
+.bloque h3 {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--suave);
+  margin-bottom: 8px;
+}
+
+.bloque.fila { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; }
+
+.segmentos {
+  display: flex;
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.seg {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--suave);
+  padding: 8px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.15s, color 0.15s;
+}
+.seg:hover { color: var(--texto); }
+.seg.activo { background: var(--acento); color: #111827; font-weight: 600; }
+
+.interruptor { position: relative; width: 44px; height: 24px; }
+.interruptor input { opacity: 0; width: 0; height: 0; }
+.deslizador {
+  position: absolute; inset: 0;
+  background: var(--borde);
+  border-radius: 24px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.deslizador::before {
+  content: "";
+  position: absolute;
+  width: 18px; height: 18px;
+  left: 3px; top: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+.interruptor input:checked + .deslizador { background: var(--acento); }
+.interruptor input:checked + .deslizador::before { transform: translateX(20px); }
+
+.ficha {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 0.88rem;
+}
+.ficha.vacia { color: var(--suave); font-style: italic; }
+.ficha h4 { font-size: 1.05rem; margin-bottom: 2px; }
+.ficha .clave { color: var(--suave); font-size: 0.75rem; margin-bottom: 10px; }
+.metrica {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-top: 1px dashed var(--borde);
+}
+.metrica b { color: var(--acento); }
+.metrica small { color: var(--suave); margin-left: 6px; }
+
+.ranking { list-style: none; counter-reset: pos; }
+.ranking li {
+  counter-increment: pos;
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 10px;
+  background: var(--panel);
+  border-radius: 6px;
+  margin-bottom: 4px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.ranking li::before { content: counter(pos) "."; color: var(--acento); margin-right: 8px; font-weight: 700; }
+.ranking li span:first-of-type { flex: 1; }
+.ranking li:hover { background: var(--borde); }
+
+.texto-nota { font-size: 0.85rem; line-height: 1.55; color: var(--suave); }
+
+/* Leyenda sobre el mapa */
+.caja-leyenda {
+  background: rgba(15, 23, 42, 0.92);
+  color: var(--texto);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  line-height: 1.7;
+}
+.caja-leyenda strong { display: block; margin-bottom: 4px; color: var(--acento); }
+.caja-leyenda .muestra {
+  display: inline-block;
+  width: 26px; height: 10px;
+  border-radius: 2px;
+  margin-right: 8px;
+}
+
+/* Marcadores */
+.pin {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 4px rgba(0,0,0,0.5);
+}
+.pin.universidad { background: #2563eb; }
+.pin.hospital { background: #dc2626; }
+
+@media (max-width: 800px) {
+  .app { flex-direction: column-reverse; }
+  .sidebar { width: 100%; min-width: 0; height: 45%; border-right: none; border-top: 1px solid var(--borde); }
+  #lienzo { height: 55%; }
+}

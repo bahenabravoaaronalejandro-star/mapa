@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas Social de México</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <link rel="stylesheet" href="mapa.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="marca">
+        <span class="marca-icono">◉</span>
+        <div>
+          <h1>Atlas Social</h1>
+          <p>México · datos por entidad</p>
+        </div>
+      </div>
+
+      <section class="bloque">
+        <h3>Indicador</h3>
+        <div class="segmentos" id="grupo-indicador">
+          <button class="seg activo" data-valor="poblacion">Población</button>
+          <button class="seg" data-valor="pobreza">Pobreza</button>
+          <button class="seg" data-valor="escolaridad">Escolaridad</button>
+        </div>
+      </section>
+
+      <section class="bloque">
+        <h3>Año</h3>
+        <div class="segmentos" id="grupo-anio">
+          <button class="seg" data-valor="2020">2020</button>
+          <button class="seg activo" data-valor="2024">2024</button>
+        </div>
+      </section>
+
+      <section class="bloque fila">
+        <span>Universidades y hospitales</span>
+        <label class="interruptor">
+          <input type="checkbox" id="chk-puntos" checked />
+          <span class="deslizador"></span>
+        </label>
+      </section>
+
+      <section class="bloque">
+        <h3>Entidad seleccionada</h3>
+        <div id="ficha" class="ficha vacia">Selecciona un estado en el mapa.</div>
+      </section>
+
+      <section class="bloque">
+        <h3 id="titulo-ranking">Top 5</h3>
+        <ol id="ranking" class="ranking"></ol>
+      </section>
+
+      <section class="bloque">
+        <h3>Hallazgos</h3>
+        <p class="texto-nota">
+          Existe una brecha regional clara: Chiapas, Guerrero y Oaxaca concentran los mayores niveles de pobreza y la menor escolaridad, mientras que el norte, el Bajío y la Ciudad de México muestran más años de estudio y mayor presencia de universidades y hospitales.
+        </p>
+      </section>
+    </aside>
+
+    <div id="lienzo"></div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="mapa.js"></script>
+</body>
+</html>
